@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <!-- =========================================================
+       1. DOCUMENT METADATA & SEO BASICS
+       Why: Search engines, browsers, and social media previews
+       read these tags before rendering your page. Always keep
+       them accurate and personalized before deploying.
+       ========================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Personal portfolio of Lokesh Pallagani, an Artificial Intelligence & Machine Learning diploma student building practical ML, computer vision, NLP, and data analysis solutions." />
+  <meta name="keywords"
+    content="AIML portfolio, Machine Learning student, Computer Vision, NLP, Data Analysis, Freelance ML Developer, Python" />
+  <meta name="author" content="Lokesh Pallagani" />
+  <meta name="theme-color" content="#1D4ED8" />
+
+  <!-- Open Graph tags control how your link looks when shared on LinkedIn, WhatsApp, or Discord -->
+  <meta property="og:title" content="Lokesh Pallagani — AIML Student &amp; Machine Learning Developer" />
+  <meta property="og:description"
+    content="Building intelligent, data-driven solutions across Machine Learning, Computer Vision, NLP, and Data Analysis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/avatar-placeholder.svg" />
+
+  <title>Lokesh Pallagani — AIML Student &amp; Machine Learning Developer</title>
+
+  <!-- Inline SVG favicon: zero extra HTTP requests and stays sharp at any size -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B1B3B'/%3E%3Cstop offset='1' stop-color='%230EA5E9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 44L32 18L46 44M23 35H41' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Prevent flash of wrong theme (FOUC) by applying saved theme before CSS paints -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('aiml-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      } catch (e) { /* Ignore storage restrictions in private browsing */ }
+    })();
+  </script>
+
+  <!-- =========================================================
+       2. TYPOGRAPHY (Google Fonts: Poppins + Inter)
+       Why: Preconnect starts DNS/TLS handshakes early so fonts
+       load faster. display=swap prevents invisible text.
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- AOS (Animate On Scroll) stylesheet via CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Main stylesheet (loaded after AOS so our custom styles can refine spacing safely) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Accessibility Skip Link: lets keyboard users jump straight to main content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =========================================================
+       PRELOADER
+       Why: Provides a polished, brief visual entrance that ties
+       into the neural/AI identity. Automatically skipped for
+       users who enable "prefers-reduced-motion".
+       ========================================================= -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__ring">
+        <span class="preloader__node"></span>
+      </div>
+      <p class="preloader__label">Initializing Portfolio</p>
+      <div class="preloader__bar">
+        <span class="preloader__bar-fill" id="preloader-fill"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVBAR
+       Why: Gives visitors one-click access to every section on
+       a single-page site, plus a theme toggle and scroll progress
+       indicator that shows reading depth.
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <!-- Brand / Monogram Logo — EDIT: Replace Lokesh Pallagani with your short name or initials -->
+      <a href="#hero" class="brand" aria-label="Go to top">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="6" cy="18" r="2.2" fill="currentColor" />
+            <circle cx="12" cy="5.5" r="2.2" fill="currentColor" />
+            <circle cx="18" cy="18" r="2.2" fill="currentColor" />
+            <path d="M7.1 16L11.1 7.6M16.9 16L12.9 7.6M8.2 18H15.8" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand__text">Lokesh Pallagani</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#resume" class="nav-link">Resume</a></li>
+        <li><a href="#contact" class="nav-link nav-link--cta">Contact</a></li>
+      </ul>
+
+      <!-- Right-side Actions: Theme Toggle + Mobile Hamburger -->
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" aria-pressed="false"
+          title="Toggle light/dark mode">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Scroll Reading Progress Bar (width controlled cleanly via scaleX in JS) -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Backdrop -->
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- Main Landmark wraps all primary page sections -->
+  <main id="main-content">
+
+    <!-- =========================================================
+         SECTION 1: HERO
+         Why: Visitors decide within 3–5 seconds whether to stay.
+         Hero clearly answers WHO you are, WHAT you build, and
+         gives two clear actions: View Projects & Download Resume.
+         ========================================================= -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <!-- Interactive Neural-Network Canvas (rendered in script.js) -->
+      <canvas id="neural-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <!-- Decorative soft ambient gradients with subtle scroll parallax -->
+      <div class="hero__glow hero__glow--one" data-parallax="0.18" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--two" data-parallax="-0.12" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__eyebrow hero-animate">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for Freelance &amp; AIML Internships</span>
+        </div>
+
+        <!-- EDIT: Replace Lokesh Pallagani with your full name -->
+        <h1 class="hero__title hero-animate">
+          Hi, I&rsquo;m <span class="gradient-text">Lokesh Pallagani</span>
+        </h1>
+
+        <!-- Typed.js animates this tagline; fallback text shows if JS/CDN is blocked -->
+        <p class="hero__tagline hero-animate">
+          <span id="typed-tagline">AIML Student | Building Intelligent Solutions</span>
+        </p>
+
+        <!-- Short client-focused value statement -->
+        <p class="hero__lead hero-animate">
+          Diploma student in Artificial Intelligence &amp; Machine Learning turning raw data into
+          reliable, real-world solutions across <strong>machine learning</strong>,
+          <strong>computer vision</strong>, <strong>NLP</strong>, and <strong>analytics</strong>.
+        </p>
+
+        <!-- Primary & Secondary Call-to-Action Buttons -->
+        <div class="hero__actions hero-animate">
+          <a href="#projects" class="btn btn--primary btn--lg">
+            <span>View Projects</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="assets/Resume.pdf" download="Lokesh_Pallagani_AIML_Resume.pdf" class="btn btn--secondary btn--lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Resume</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Cue -->
+      <a href="#about" class="scroll-indicator hero-animate" aria-label="Scroll down to About section">
+        <span class="scroll-indicator__mouse" aria-hidden="true">
+          <span class="scroll-indicator__wheel"></span>
+        </span>
+        <span class="scroll-indicator__text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: ABOUT + EDUCATION + COUNTERS + SERVICES STRIP
+         Why: Builds personal trust for freelance clients and
+         gives academic reviewers clear context on your training.
+         ========================================================= -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <p class="section-eyebrow">About Me</p>
+          <h2 class="section-title">Practical AI Engineering, Grounded in Fundamentals</h2>
+          <p class="section-subtitle">
+            I focus on clean data pipelines, interpretable machine learning models, and clear
+            communication so every project delivers measurable value.
+          </p>
+        </div>
+
+        <div class="about__grid">
+          <!-- Profile Visual with subtle GSAP parallax -->
+          <div class="about__media" data-parallax="0.06">
+            <div class="profile-frame">
+              <!-- EDIT: Replace src with assets/your-photo.jpg when ready -->
+              <img src="assets/avatar-placeholder.jpeg"
+                alt="Portrait placeholder for Lokesh Pallagani, AIML diploma student" class="profile-frame__img"
+                width="480" height="560" loading="lazy" />
+              <div class="profile-badge">
+                <span class="profile-badge__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <span class="profile-badge__title">Diploma in AI &amp; ML</span>
+                  <span class="profile-badge__sub">Core Focus: Machine Learning</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio & Education Card -->
+          <div class="about__body" data-aos="fade-up" data-aos-delay="100">
+            <!-- EDIT: Personalize your story here -->
+            <p class="about__text">
+              I am an Artificial Intelligence &amp; Machine Learning diploma student passionate about
+              solving real business and community challenges using data. My core strength is
+              <strong>classical and applied Machine Learning</strong>—from data cleaning and feature
+              engineering to model evaluation and deployment—supported by hands-on work in
+              computer vision, natural language processing, and analytics dashboards.
+            </p>
+            <p class="about__text">
+              Whether partnering with a small business on a freelance automation project or
+              collaborating with an engineering team, I prioritize readable code, honest metrics,
+              and solutions stakeholders can actually use.
+            </p>
+
+            <!-- Education Info Card -->
+            <article class="edu-card">
+              <div class="edu-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div class="edu-card__content">
+                <div class="edu-card__top">
+                  <h3 class="edu-card__title">Diploma in Artificial Intelligence &amp; Machine Learning</h3>
+                  <!-- EDIT: Update graduation years -->
+                  <span class="edu-card__year">2024 &ndash; 2027</span>
+                </div>
+                <!-- EDIT: Replace with your college/polytechnic name -->
+                <p class="edu-card__school">A.A.N.M & V.V.R.S.R Polytechnic &bull; Gudlavalleru, Andhra Pradesh</p>
+                <div class="chip-row">
+                  <span class="chip">Machine Learning</span>
+                  <span class="chip">Python Programming</span>
+                  <span class="chip">Statistics &amp; Linear Algebra</span>
+                  <span class="chip">Database Systems</span>
+                  <span class="chip">Deep Learning</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Animated Highlight Counters (driven by GSAP ScrollTrigger in script.js) -->
+        <div class="stats-strip" aria-label="Portfolio highlights">
+          <div class="stat-item">
+            <span class="stat-item__value"><span class="counter" data-target="5">0</span></span>
+            <span class="stat-item__label">Featured Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__value"><span class="counter" data-target="9">0</span></span>
+            <span class="stat-item__label">Core Skills &amp; Dev Tools</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__value"><span class="counter" data-target="15">0</span></span>
+            <span class="stat-item__label">Certifications &amp; Badges</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__value"><span class="counter" data-target="4">0</span></span>
+            <span class="stat-item__label">Oracle Certified</span>
+          </div>
+        </div>
+
+        <!-- Compact "Services I Offer" Strip (attracts freelance clients) -->
+        <div class="services-strip">
+          <div class="services-strip__header">
+            <h3 class="services-strip__title">Services I Offer</h3>
+            <p class="services-strip__sub">Scoped, transparent freelance support for startups, researchers, and small
+              businesses.</p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card" data-aos="fade-up" data-aos-delay="0">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+              </div>
+              <h4 class="service-card__title">ML Model Development</h4>
+              <p class="service-card__desc">Classification, regression, and forecasting models trained, tuned, and
+                documented for clarity.</p>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-aos-delay="80">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+              <h4 class="service-card__title">Data Analysis &amp; Insights</h4>
+              <p class="service-card__desc">Data cleaning, exploratory analysis, SQL queries, and clean visual
+                dashboards for decision-making.</p>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-aos-delay="160">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h4 class="service-card__title">Computer Vision &amp; NLP</h4>
+              <p class="service-card__desc">Image classification, OpenCV pipelines, sentiment analysis, and text
+                classification prototypes.</p>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-aos-delay="240">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <h4 class="service-card__title">AI Automation &amp; APIs</h4>
+              <p class="service-card__desc">Python scripts, lightweight FastAPI endpoints, and Streamlit web apps that
+                turn notebooks into tools.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: SKILLS
+         Why: Recruiters scan skill stacks rapidly. Grouping by
+         domain (Programming Languages, Web & Database, Dev Tools,
+         and Core Interests) makes your strengths clear and honest.
+         Progress bars animate using GPU-friendly scaleX transforms
+         via GSAP ScrollTrigger.
+         ========================================================= -->
+    <section id="skills" class="section section--alt skills">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <p class="section-eyebrow">Technical Skills</p>
+          <h2 class="section-title">Foundational Skills in Programming, Web &amp; AI</h2>
+          <p class="section-subtitle">
+            Built on Python, Java, C, HTML5, CSS3, and SQL—driven by a strong focus on
+            Artificial Intelligence, Machine Learning, and Software Development.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Category 1: Programming Languages -->
+          <article class="skill-card">
+            <div class="skill-card__header">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Programming Languages</h3>
+            </div>
+            <!-- EDIT: Adjust percentages to honestly reflect your comfort level -->
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>Python</span><span class="skill-item__pct">90%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="Python proficiency" aria-valuenow="90"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="90"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>Java</span><span class="skill-item__pct">80%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="Java proficiency" aria-valuenow="80"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="80"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>C</span><span class="skill-item__pct">75%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="C proficiency" aria-valuenow="75"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="75"></span>
+                </div>
+              </li>
+            </ul>
+            <div class="chip-row chip-row--compact">
+              <span class="chip">OOP</span>
+              <span class="chip">Logic Building</span>
+              <span class="chip">Problem Solving</span>
+            </div>
+          </article>
+
+          <!-- Category 2: Web Technologies & Database -->
+          <article class="skill-card">
+            <div class="skill-card__header">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Web Technologies &amp; Database</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>HTML5</span><span class="skill-item__pct">88%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="HTML5 proficiency" aria-valuenow="88"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="88"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>CSS3</span><span class="skill-item__pct">84%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="CSS3 proficiency" aria-valuenow="84"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="84"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>SQL</span><span class="skill-item__pct">80%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="SQL proficiency" aria-valuenow="80"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="80"></span>
+                </div>
+              </li>
+            </ul>
+            <div class="chip-row chip-row--compact">
+              <span class="chip">Semantic Markup</span>
+              <span class="chip">Responsive Design</span>
+              <span class="chip">Queries &amp; Joins</span>
+            </div>
+          </article>
+
+          <!-- Category 3: Development Tools -->
+          <article class="skill-card">
+            <div class="skill-card__header">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                  </path>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Development Tools</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>VS Code</span><span class="skill-item__pct">90%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="VS Code proficiency" aria-valuenow="90"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="90"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>Eclipse IDE</span><span class="skill-item__pct">82%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="Eclipse IDE proficiency" aria-valuenow="82"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="82"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>Antigravity</span><span class="skill-item__pct">80%</span></div>
+                <div class="skill-track" role="progressbar" aria-label="Antigravity proficiency" aria-valuenow="80"
+                  aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="80"></span>
+                </div>
+              </li>
+            </ul>
+            <div class="chip-row chip-row--compact">
+              <span class="chip">Code Editing</span>
+              <span class="chip">Debugging</span>
+              <span class="chip">AI-Assisted Workflow</span>
+            </div>
+          </article>
+
+          <!-- Category 4: Core Interests -->
+          <article class="skill-card">
+            <div class="skill-card__header">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="3"></circle>
+                  <circle cx="5" cy="19" r="3"></circle>
+                  <circle cx="19" cy="19" r="3"></circle>
+                  <line x1="10.4" y1="7.5" x2="6.6" y2="16.5"></line>
+                  <line x1="13.6" y1="7.5" x2="17.4" y2="16.5"></line>
+                  <line x1="8" y1="19" x2="16" y2="19"></line>
+                </svg>
+              </span>
+              <h3 class="skill-card__title">Core Interests</h3>
+            </div>
+            <!-- Qualitative labels feel more honest than arbitrary % on interest areas -->
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>Artificial Intelligence</span><span class="skill-item__pct">Primary
+                    Focus</span></div>
+                <div class="skill-track" role="progressbar" aria-label="Artificial Intelligence interest level"
+                  aria-valuetext="Primary focus" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="95"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>Machine Learning</span><span class="skill-item__pct">Core
+                    Strength</span></div>
+                <div class="skill-track" role="progressbar" aria-label="Machine Learning interest level"
+                  aria-valuetext="Core strength" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="92"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__meta"><span>Software Development</span><span class="skill-item__pct">Strong
+                    Focus</span></div>
+                <div class="skill-track" role="progressbar" aria-label="Software Development interest level"
+                  aria-valuetext="Strong focus" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-fill" data-level="86"></span>
+                </div>
+              </li>
+            </ul>
+            <div class="chip-row chip-row--compact">
+              <span class="chip">Applied AI/ML</span>
+              <span class="chip">Clean Code</span>
+              <span class="chip">Continuous Learning</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: PROJECTS
+         Why: Projects are the strongest proof of skill for a
+         student portfolio. Cards are dynamically populated from
+         the PROJECTS array in script.js so you can easily add or
+         edit case studies in one place without repeating HTML.
+         ========================================================= -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <p class="section-eyebrow">Featured Projects</p>
+          <h2 class="section-title">Selected Java, Web &amp; Personal Projects</h2>
+          <p class="section-subtitle">
+            Click any project to explore the problem, approach, tech stack, key highlights,
+            and direct GitHub or live preview links.
+          </p>
+        </div>
+
+        <!-- Accessible Category Filter Controls -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="Java Application" aria-pressed="false">Java
+            Application</button>
+          <button type="button" class="filter-btn" data-filter="Web Project" aria-pressed="false">Web Project</button>
+          <button type="button" class="filter-btn" data-filter="Personal Project" aria-pressed="false">Personal
+            Project</button>
+        </div>
+
+        <!-- Project Cards Grid (rendered dynamically by script.js with graceful no-JS note) -->
+        <div class="projects-grid" id="projects-grid">
+          <noscript>
+            <p class="noscript-note">Please enable JavaScript to view interactive project case studies and modal
+              details.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: CERTIFICATIONS
+         Why: Third-party credentials reinforce credibility for
+         diploma students who are early in their careers.
+         ========================================================= -->
+    <section id="certifications" class="section section--alt certifications">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <p class="section-eyebrow">Certifications &amp; Badges</p>
+          <h2 class="section-title">Verified Credentials &amp; Industrial Training</h2>
+          <p class="section-subtitle">
+            4 Oracle Certified Foundations Associate credentials, 6-month Full Stack Java
+            industrial training, Skill India skilling courses, Forage job simulations, and digital badges.
+          </p>
+        </div>
+
+        <div class="certs-grid">
+          <!-- 1. Oracle AI Database Certified Foundations Associate -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="cert-card__top">
+              <span class="cert-card__badge cert-card__badge--oracle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">Oracle AI Database Certified Foundations Associate</h3>
+            <p class="cert-card__issuer">Oracle University</p>
+            <p class="cert-card__id">Credential ID: <code>103555332OCI26DCFA</code><br />Valid until Oct 2028</p>
+            <div class="cert-card__links">
+              <a href="assets/Oracle%20AI%20Database%20Certified%20Foundations%20Associate.pdf" target="_blank"
+                rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. OCI Certified AI Foundations Associate -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="cert-card__top">
+              <span class="cert-card__badge cert-card__badge--oracle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">Oracle Cloud Infrastructure Certified AI Foundations Associate</h3>
+            <p class="cert-card__issuer">Oracle University</p>
+            <p class="cert-card__id">Credential ID: <code>103555332OCI26AICFA</code><br />Valid until Oct 2028</p>
+            <div class="cert-card__links">
+              <a href="assets/Oracle%20Cloud%20Infrastructure%20Certified%20Al%20Foundations%20Associate.png"
+                target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Agentic AI Certified Foundations Associate -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="cert-card__top">
+              <span class="cert-card__badge cert-card__badge--oracle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">Agentic AI Certified Foundations Associate</h3>
+            <p class="cert-card__issuer">Oracle University</p>
+            <p class="cert-card__id">Credential ID: <code>103555332AAI26OFA</code><br />Valid until Oct 2028</p>
+            <div class="cert-card__links">
+              <a href="assets/Agentic%20Al%20Certified%20Foundations%20Associat.png" target="_blank"
+                rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Oracle Fusion AI Agent Studio Certified Foundations Associate -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="cert-card__top">
+              <span class="cert-card__badge cert-card__badge--oracle" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">Oracle Fusion AI Agent Studio Certified Foundations Associate — Rel 1</h3>
+            <p class="cert-card__issuer">Oracle University</p>
+            <p class="cert-card__id">Credential ID: <code>103555332OFAASOFA</code></p>
+            <div class="cert-card__links">
+              <a href="assets/Oracle%20Fusion%20Al%20Agent%20Studio%20Certified%20Foundations%20Associate%20-%20Rel%201.jpeg"
+                target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Full Stack Java Industrial Training -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Nov 2026</span>
+            </div>
+            <h3 class="cert-card__title">Full Stack Java — Industrial Training (6 Months)</h3>
+            <p class="cert-card__issuer">melmaa tech (Shift)</p>
+            <p class="cert-card__id">Certificate ID: <code>1794545296718</code><br />May 15 &ndash; Nov 15, 2026</p>
+            <div class="cert-card__links">
+              <a href="assets/Industrial_Training_Certificate.pdf" target="_blank" rel="noopener noreferrer"
+                class="cert-card__link">
+                View PDF
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <a href="https://shift-app.melmaa.tech/verify?id=1794545296718" target="_blank" rel="noopener noreferrer"
+                class="cert-card__link cert-card__link--secondary">
+                Verify Online
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Front-end Web Development (Reliance Foundation / Skill India) -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">Front-end Web Development (240 Hours)</h3>
+            <p class="cert-card__issuer">Reliance Foundation Skilling Academy &amp; Skill India Digital</p>
+            <p class="cert-card__id">Certificate ID: <code>RFSA000645568</code></p>
+            <div class="cert-card__links">
+              <a href="assets/Front%20SKILL.pdf" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Python Programming (Reliance Foundation / Skill India) -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">Python Programming (90 Hours)</h3>
+            <p class="cert-card__issuer">Reliance Foundation Skilling Academy &amp; Skill India Digital</p>
+            <p class="cert-card__id">Certificate ID: <code>RFSA000644907</code></p>
+            <div class="cert-card__links">
+              <a href="assets/Python%20SKILLS.pdf" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. Fundamentals of Artificial Intelligence (SIDH / Wadhwani) -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">Fundamentals of Artificial Intelligence (Microcertificate)</h3>
+            <p class="cert-card__issuer">SDN / Wadhwani Foundation &amp; Skill India Digital Hub</p>
+            <p class="cert-card__id">7.5 Hours &bull; Blended Learning</p>
+            <div class="cert-card__links">
+              <a href="assets/Foundation%20AI.pdf" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 9. TATA GenAI Powered Data Analytics Job Simulation -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">GenAI Powered Data Analytics Job Simulation</h3>
+            <p class="cert-card__issuer">TATA &amp; Forage</p>
+            <p class="cert-card__id">Code: <code>6ad6369f5acf8220dfcfebb1</code></p>
+            <div class="cert-card__links">
+              <a href="assets/TATA.pdf" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 10. EAB GenAI for Proposal Generation Job Simulation -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </span>
+              <span class="cert-card__year">Oct 2026</span>
+            </div>
+            <h3 class="cert-card__title">GenAI for Proposal Generation Job Simulation</h3>
+            <p class="cert-card__issuer">EAB &amp; Forage</p>
+            <p class="cert-card__id">Code: <code>6ad6223d9ecfc0cf9fc5dd35</code></p>
+            <div class="cert-card__links">
+              <a href="assets/EAB%20.jpeg" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 11. be10X AI Tools & Claude Workshop -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </span>
+              <span class="cert-card__year">Nov 2026</span>
+            </div>
+            <h3 class="cert-card__title">AI Tools &amp; Claude Workshop</h3>
+            <p class="cert-card__issuer">be10X</p>
+            <p class="cert-card__id">Verified Completion &bull; AI Productivity</p>
+            <div class="cert-card__links">
+              <a href="assets/Certificate.pdf" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Certificate
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 12. Oracle Java Foundations Badge -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                  </path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Badge</span>
+            </div>
+            <h3 class="cert-card__title">Oracle Java Foundations</h3>
+            <p class="cert-card__issuer">Oracle University</p>
+            <p class="cert-card__id">Digital Learning Badge</p>
+            <div class="cert-card__links">
+              <a href="assets/Java%20Foundations.png" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Badge
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 13. Oracle AI for You Badge -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="0">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                  </path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Badge</span>
+            </div>
+            <h3 class="cert-card__title">AI for You</h3>
+            <p class="cert-card__issuer">Oracle University</p>
+            <p class="cert-card__id">Digital Learning Badge</p>
+            <div class="cert-card__links">
+              <a href="assets/AI%20For%20You.png" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Badge
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 14. Oracle MySQL Learning Explorer Badge -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Badge</span>
+            </div>
+            <h3 class="cert-card__title">Oracle MySQL</h3>
+            <p class="cert-card__issuer">Oracle Learning Explorer</p>
+            <p class="cert-card__id">Digital Learning Badge</p>
+            <div class="cert-card__links">
+              <a href="assets/ORACLE%20MYSQL.jpeg" target="_blank" rel="noopener noreferrer" class="cert-card__link">
+                View Badge
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 15. MySQL Database Service Learning Explorer Badge -->
+          <article class="cert-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="cert-card__top">
+              <span class="cert-card__badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+              <span class="cert-card__year">Badge</span>
+            </div>
+            <h3 class="cert-card__title">MySQL Database Service</h3>
+            <p class="cert-card__issuer">Oracle Learning Explorer</p>
+            <p class="cert-card__id">Digital Learning Badge</p>
+            <div class="cert-card__links">
+              <a href="assets/MY%20SQL%20DATA%20BASE.jpeg" target="_blank" rel="noopener noreferrer"
+                class="cert-card__link">
+                View Badge
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: RESUME
+         Why: Recruiters often want a printable 1-page PDF to
+         share internally. Giving it a dedicated high-contrast
+         call-to-action ensures it is impossible to miss.
+         ========================================================= -->
+    <section id="resume" class="section resume">
+      <div class="container">
+        <div class="resume-banner" data-aos="zoom-in-up">
+          <div class="resume-banner__pattern" data-parallax="0.1" aria-hidden="true"></div>
+          <div class="resume-banner__content">
+            <p class="section-eyebrow section-eyebrow--light">Curriculum Vitae</p>
+            <h2 class="resume-banner__title">Download My One-Page AIML Resume</h2>
+            <p class="resume-banner__text">
+              Includes full academic coursework, technical stack, detailed project metrics,
+              certifications, and direct contact information formatted for recruiters and clients.
+            </p>
+            <ul class="resume-highlights">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                ATS-friendly single-page PDF
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Updated for 2026 internships &amp; freelance
+              </li>
+            </ul>
+          </div>
+          <div class="resume-banner__actions">
+            <!-- EDIT: Replace assets/Resume.pdf with your own resume file -->
+            <a href="assets/Resume.pdf" download="Lokesh_Pallagani_AIML_Resume.pdf" class="btn btn--white btn--lg">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume (PDF)</span>
+            </a>
+            <a href="assets/Resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-preview-link">
+              Preview in new tab &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: CONTACT
+         Why: Low-friction contact turns portfolio visitors into
+         clients and interviews. Includes direct email copy,
+         social links, and accessible client-side form validation.
+         ========================================================= -->
+    <section id="contact" class="section section--alt contact">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <p class="section-eyebrow">Get In Touch</p>
+          <h2 class="section-title">Let&rsquo;s Build Something Intelligent Together</h2>
+          <p class="section-subtitle">
+            Have a freelance project, data challenge, or internship opportunity? Send a message
+            and I&rsquo;ll respond within 24&ndash;48 hours.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <!-- Direct Contact & Social Details -->
+          <aside class="contact-info" data-aos="fade-up">
+            <div class="contact-card">
+              <h3 class="contact-card__title">Direct Contact</h3>
+              <p class="contact-card__desc">
+                Prefer email or social platforms? Reach out directly using any link below.
+              </p>
+
+              <!-- Email Row with One-Click Copy -->
+              <div class="contact-method">
+                <span class="contact-method__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <div class="contact-method__text">
+                  <span class="contact-method__label">Email</span>
+                  <!-- EDIT: Replace email address -->
+                  <a href="mailto:pallaganilokesh13@gmail.com" id="email-link"
+                    class="contact-method__value">pallaganilokesh13@gmail.com</a>
+                </div>
+                <button type="button" id="copy-email-btn" class="copy-btn" aria-label="Copy email address"
+                  data-email="pallaganilokesh13@gmail.com">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Location / Availability -->
+              <div class="contact-method">
+                <span class="contact-method__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div class="contact-method__text">
+                  <span class="contact-method__label">Location</span>
+                  <!-- EDIT: Replace city/country -->
+                  <span class="contact-method__value"> Eluru, Andhra Pradesh, India</span>
+                </div>
+              </div>
+
+              <!-- Social Links -->
+              <div class="social-block">
+                <p class="social-block__label">Connect Online</p>
+                <div class="social-links">
+                  <a href="https://github.com/Lokesh-pallagani?tab=repositories" target="_blank"
+                    rel="noopener noreferrer" class="social-link" aria-label="GitHub profile">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                    </svg>
+                    <span>GitHub</span>
+                  </a>
+                  <a href="https://www.linkedin.com/in/lokesh-pallagani" target="_blank" rel="noopener noreferrer"
+                    class="social-link" aria-label="LinkedIn profile">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                    <span>LinkedIn</span>
+                  </a>
+                  <a href="https://www.instagram.com/plokesh3617/" target="_blank" rel="noopener noreferrer"
+                    class="social-link" aria-label="Instagram profile">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <span>Instagram</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Validated Contact Form (includes Netlify-ready attributes) -->
+          <form id="contact-form" class="contact-form" name="contact" method="POST" novalidate data-aos="fade-up"
+            data-aos-delay="100">
+            <!-- Honeypot field prevents simple spam bots when connected to Netlify Forms -->
+            <p class="visually-hidden">
+              <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" tabindex="-1"
+                  autocomplete="off" /></label>
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="e.g., Priya Patel"
+                  autocomplete="name" required minlength="2" aria-describedby="name-error" />
+                <span class="form-error" id="name-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="name@company.com"
+                  autocomplete="email" required aria-describedby="email-error" />
+                <span class="form-error" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiry" class="form-label">Inquiry Type <span aria-hidden="true">*</span></label>
+              <select id="inquiry" name="inquiry" class="form-control" required aria-describedby="inquiry-error">
+                <option value="">Select an option&hellip;</option>
+                <option value="Freelance ML Project">Freelance ML / AI Project</option>
+                <option value="Data Analysis & Dashboard">Data Analysis &amp; Dashboard</option>
+                <option value="Internship / Job Opportunity">Internship / Job Opportunity</option>
+                <option value="Academic Collaboration">Academic Collaboration</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="form-error" id="inquiry-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" class="form-control"
+                placeholder="Tell me about your dataset, project goals, timeline, or role..." required minlength="15"
+                aria-describedby="message-error"></textarea>
+              <span class="form-error" id="message-error" role="alert"></span>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn--primary btn--lg btn--full">
+              <span class="btn__text">Send Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <p class="form-note">
+              Client-side demo validation is active. Connect Formspree or Netlify Forms to receive
+              live inbox submissions (see Customization Guide).
+            </p>
+
+            <!-- Accessible Status Box shown on successful submission -->
+            <div id="form-success" class="form-success" role="status" aria-live="polite" hidden>
+              <div class="form-success__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <strong>Message validated and ready!</strong>
+                <p>Thank you for reaching out. You can also launch your email app directly with this message pre-filled.
+                </p>
+                <a id="mailto-fallback" href="mailto:pallaganilokesh13@gmail.com" class="form-success__link">Open in
+                  Email Client &rarr;</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SECTION 8: FOOTER
+       Why: Provides closure, navigation redundancy for scrolled
+       users, and a legal copyright line (auto-updated year).
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#hero" class="brand brand--footer">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="6" cy="18" r="2.2" fill="currentColor" />
+              <circle cx="12" cy="5.5" r="2.2" fill="currentColor" />
+              <circle cx="18" cy="18" r="2.2" fill="currentColor" />
+              <path d="M7.1 16L11.1 7.6M16.9 16L12.9 7.6M8.2 18H15.8" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand__text">Lokesh Pallagani</span>
+        </a>
+        <p class="footer__tagline">AIML Diploma Student building practical Machine Learning, Vision, NLP &amp; Data
+          solutions.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer quick links">
+        <h3 class="footer__heading">Quick Links</h3>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__connect">
+        <h3 class="footer__heading">Connect</h3>
+        <ul>
+          <li><a href="https://github.com/Lokesh-pallagani?tab=repositories" target="_blank"
+              rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/lokesh-pallagani" target="_blank"
+              rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/plokesh3617/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </li>
+          <li><a href="mailto:pallaganilokesh13@gmail.com">Email</a></li>
+          <li><a href="assets/Resume.pdf" download="Lokesh_Pallagani_AIML_Resume.pdf">Resume PDF</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; <span id="current-year">2026</span> Lokesh Pallagani. Designed &amp; built with HTML5, CSS3 &amp; ES6
+          JavaScript.</p>
+        <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+          <span>Back to top</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT DETAIL MODAL
+       Why: Shows full case-study depth (Problem, Approach, Stack,
+       Results, Links) without leaving the single-page flow.
+       Uses semantic dialog ARIA attributes + Escape/focus trap.
+       ========================================================= -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    aria-describedby="modal-summary" hidden>
+    <div class="modal__backdrop" data-close-modal="true"></div>
+    <div class="modal__dialog" role="document" tabindex="-1">
+      <button type="button" class="modal__close" id="modal-close" aria-label="Close project details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal__media" id="modal-media"></div>
+
+      <div class="modal__body">
+        <div class="modal__meta">
+          <span class="badge badge--category" id="modal-category"></span>
+          <span class="badge badge--metric" id="modal-metric"></span>
+        </div>
+
+        <h3 class="modal__title" id="modal-title">Project Title</h3>
+        <p class="modal__summary" id="modal-summary"></p>
+
+        <div class="modal__sections">
+          <div class="modal__block">
+            <h4 class="modal__subheading">
+              <span class="dot-accent" aria-hidden="true"></span>Problem
+            </h4>
+            <p id="modal-problem"></p>
+          </div>
+          <div class="modal__block">
+            <h4 class="modal__subheading">
+              <span class="dot-accent" aria-hidden="true"></span>Approach
+            </h4>
+            <p id="modal-approach"></p>
+          </div>
+          <div class="modal__block">
+            <h4 class="modal__subheading">
+              <span class="dot-accent" aria-hidden="true"></span>Key Results
+            </h4>
+            <ul class="modal__results" id="modal-results"></ul>
+          </div>
+          <div class="modal__block">
+            <h4 class="modal__subheading">
+              <span class="dot-accent" aria-hidden="true"></span>Tech Stack
+            </h4>
+            <div class="chip-row" id="modal-stack"></div>
+          </div>
+        </div>
+
+        <div class="modal__actions">
+          <a href="#" id="modal-github" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            <span>View Source Code</span>
+          </a>
+          <a href="#" id="modal-demo" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            <span>Live Demo</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Copy Email & subtle user feedback) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       SCRIPTS (Loaded at end of body with defer so HTML paints fast)
+       Why: Keeping scripts at the bottom prevents render-blocking.
+       ========================================================= -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script defer src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script defer src="script.js"></script>
+</body>
+
+</html>
